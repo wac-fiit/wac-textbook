@@ -66,6 +66,7 @@
 [linkerd]:https://linkerd.io/
 [Lit]:https://lit.dev/
 [material design]:https://material.io/
+[material design 3]:https://m3.material.io/
 [md-webc]:https://github.com/material-components/material-web
 [micro-fe]:https://martinfowler.com/articles/micro-frontends.html
 [mongodb]:https://www.mongodb.com/
@@ -106,6 +107,7 @@
 [single-spa]:https://single-spa.js.org/
 [sops]:https://github.com/getsops/sops
 [stencil]:https://stenciljs.com/
+[storybook]:https://storybook.js.org/
 [swagger hub]:https://app.swaggerhub.com/home
 [swagger ui]:https://swagger.io/tools/swagger-ui/
 [swagger]:https://swagger.io/docs/specification/about/
@@ -121,3 +123,4 @@
 [WireShark]:https://www.wireshark.org/
 [YAML]:https://yaml.org/
 [zerolog]:https://github.com/rs/zerolog
+[Context Community Protocol]:https://github.com/webcomponents-cg/community-protocols/blob/main/proposals/context.md

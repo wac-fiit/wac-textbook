@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Architektonický kontext systému</title>
+  <desc id="desc">Diagram ukazuje Kubernetes cluster, spoločné používateľské rozhranie s polyfea controller, vertikálne funkcie s GitOps repozitármi, REST API, OpenAPI a vlastné dátové úložisko.</desc>
+
+  <defs>
+    <style>
+      .title { font: 700 28px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .label { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #111827; }
+      .small { font: 500 13px 'Segoe UI', Arial, sans-serif; fill: #374151; }
+      .muted { font: 500 12px 'Segoe UI', Arial, sans-serif; fill: #4b5563; }
+      .box { fill: #ffffff; stroke: #2563eb; stroke-width: 2; rx: 18; }
+      .box-alt { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; rx: 18; }
+      .box-soft { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 18; }
+      .accent { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 2; rx: 18; }
+      .arrow { stroke: #475569; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+      .dashed { stroke-dasharray: 8 8; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <text x="600" y="52" text-anchor="middle" class="title">Architektonický kontext cloud-native systému</text>
+
+  <rect x="70" y="100" width="1060" height="620" fill="#eef2ff" stroke="#64748b" stroke-width="3" rx="24"/>
+  <text x="600" y="135" text-anchor="middle" class="label">Kubernetes cluster</text>
+
+  <rect x="120" y="180" width="260" height="140" class="box-alt"/>
+  <text x="250" y="220" text-anchor="middle" class="label">Spoločné UI</text>
+  <text x="250" y="245" text-anchor="middle" class="small">app shell</text>
+  <text x="250" y="275" text-anchor="middle" class="muted">jednotné rozhranie pre všetky</text>
+  <text x="250" y="292" text-anchor="middle" class="muted">vertikálne funkcie</text>
+
+  <rect x="430" y="180" width="300" height="150" class="box"/>
+  <text x="580" y="220" text-anchor="middle" class="label">polyfea-controller</text>
+  <text x="580" y="245" text-anchor="middle" class="small">radič mikrofrontendov</text>
+  <text x="580" y="285" text-anchor="middle" class="muted">integruje FE jednotlivých funkcionalít</text>
+  <text x="580" y="302" text-anchor="middle" class="muted">do spoločného UI</text>
+
+  <path d="M380 250 L430 250" class="arrow"/>
+  <path d="M730 250 L820 250" class="arrow"/>
+
+  <rect x="820" y="170" width="250" height="180" class="box-soft"/>
+  <text x="945" y="210" text-anchor="middle" class="label">Feature team / vertikála</text>
+  <text x="945" y="245" text-anchor="middle" class="small">GitOps repo</text>
+  <text x="945" y="270" text-anchor="middle" class="muted">FluxCD / manifesty</text>
+  <text x="945" y="295" text-anchor="middle" class="muted">nasadenie FE + API + storage</text>
+  <text x="945" y="320" text-anchor="middle" class="muted">zodpovednosť tímu</text>
+
+  <rect x="140" y="390" width="240" height="220" class="box-alt"/>
+  <text x="260" y="425" text-anchor="middle" class="label">Microfrontend</text>
+  <text x="260" y="455" text-anchor="middle" class="small">Ambulance FE</text>
+  <text x="260" y="490" text-anchor="middle" class="muted">webové používateľské</text>
+  <text x="260" y="510" text-anchor="middle" class="muted">rozhranie</text>
+  <text x="260" y="545" text-anchor="middle" class="muted">komponenty + routing</text>
+  <text x="260" y="570" text-anchor="middle" class="muted">vytvorené tímom</text>
+
+  <rect x="430" y="390" width="300" height="220" class="box"/>
+  <text x="580" y="425" text-anchor="middle" class="label">REST API</text>
+  <text x="580" y="460" text-anchor="middle" class="small">webová služba</text>
+  <text x="580" y="495" text-anchor="middle" class="muted">aplikačné rozhranie</text>
+  <text x="580" y="520" text-anchor="middle" class="muted">vlastné pre vertikálnu funkcionalitu</text>
+  <text x="580" y="560" text-anchor="middle" class="muted">OpenAPI / Swagger</text>
+  <text x="580" y="580" text-anchor="middle" class="muted">dostupné v test/prod</text>
+
+  <rect x="780" y="390" width="280" height="220" class="box-soft"/>
+  <text x="920" y="425" text-anchor="middle" class="label">Dátové úložisko</text>
+  <text x="920" y="460" text-anchor="middle" class="small">vlastná implementácia</text>
+  <text x="920" y="495" text-anchor="middle" class="muted">škálovateľné úložisko údajov</text>
+  <text x="920" y="520" text-anchor="middle" class="muted">eventuálna konzistencia</text>
+  <text x="920" y="545" text-anchor="middle" class="muted">samostatne riadené</text>
+  <text x="920" y="570" text-anchor="middle" class="muted">pre každú črtu</text>
+
+  <path d="M380 490 L430 490" class="arrow"/>
+  <path d="M730 490 L780 490" class="arrow"/>
+
+  <path d="M260 330 L260 390" class="arrow"/>
+  <path d="M580 330 L580 390" class="arrow"/>
+  <path d="M920 350 L920 390" class="arrow"/>
+
+  <rect x="112" y="625" width="300" height="56" class="accent"/>
+  <text x="262" y="659" text-anchor="middle" class="label">Mikrofrontend integračný model</text>
+
+  <rect x="460" y="625" width="280" height="56" class="accent"/>
+  <text x="600" y="659" text-anchor="middle" class="label">API a špecifikácia</text>
+
+  <rect x="790" y="625" width="240" height="56" class="accent"/>
+  <text x="910" y="659" text-anchor="middle" class="label">Škálovateľné úložisko</text>
+</svg>
