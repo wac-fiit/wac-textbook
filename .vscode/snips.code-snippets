@@ -38,7 +38,7 @@
 	"WAC_ROOT": {
 		"scope": "markdown",
 		"prefix": "wac",
-		"body": "`\\${WAC_ROOT}/<pfx>-hospital-ufe/$0`",		
+		"body": "`\\${WAC_ROOT}/<pfx>-clinic-office-webc/$0`",		
 		"description": "Insert a WAC_ROOT code block"
 	}
 }
