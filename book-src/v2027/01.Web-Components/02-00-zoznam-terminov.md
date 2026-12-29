@@ -1,17 +1,16 @@
 # Vytvorenie nového komponentu a riadenie vzhľadu komponentov
 
-V tejto časti vytvoríte nový komponent _Zoznam objednaných pacientov_.  Jeho úlohou je zobraziť jednoduchý zoznam termínov objednaných pacientov získaný z kontextu aplikácie. Aby sme zabezpečili jednotný vzhľad nášho systému budeme používať tzvn _[Design System]_ [Material Design 3], čo je systém vzhľadu používateľských aplikácií navrhnutý pre zariadenia android a aplikácie od spoločnosti [Alphabet]. V praxi sa stretnete aj s inými design system-ami, v závislosti od zákazníka alebo spoločnosť pre ktorú pracujete. Na internete môžete nájsť aj iné systémy, napríklad [Siemens ix](https://ix.siemens.io), [Adobe Spectrum](https://spectrum.adobe.com/), [IBM Carbon](https://spectrum.adobe.com/), [SAP Fiori](https://www.sap.com/design-system/fiori-design-web) a [ďaľšie](https://www.designsystems.one/design-systems?stack=web-components).
+V tejto časti vytvoríte nový komponent _Zoznam objednaných pacientov_. Jeho úlohou je zobraziť jednoduchý zoznam termínov objednaných pacientov získaný z kontextu aplikácie. Na zabezpečenie jednotného vzhľadu systému budete používať tzv. _[Design System]_ [Material Design 3], čo je systém vzhľadu používateľských aplikácií navrhnutý pre zariadenia Android a aplikácie od spoločnosti [Google]. V praxi sa stretnete aj s inými dizajnovými systémami v závislosti od zákazníka alebo spoločnosti, pre ktorú pracujete. Na internete môžete nájsť aj iné systémy, napríklad [Siemens ix](https://ix.siemens.io), [Adobe Spectrum](https://spectrum.adobe.com/), [IBM Carbon](https://spectrum.adobe.com/), [SAP Fiori](https://www.sap.com/design-system/fiori-design-web) a [ďalšie](https://www.designsystems.one/design-systems?stack=web-components).
 
-Na začiatku nainštalujte knižnicu web komponentov `@material/web` a ďalších závislostí, ktoré budeme ďalej používať
-
+Na začiatku nainštalujte knižnicu webových komponentov `@material/web` a ďalšie závislosti, ktoré budete ďalej používať:
 
 ```sh
 npm install -D @material/web @material/material-color-utilities sass-embedded
 ```
 
->info:> Projekt _@material/web_ je v stave _maintainace mode_. V [diskusii](https://github.com/material-components/material-web/discussions/5642) nájdete vysvetlenie ako aj odkazy na alternatívne projekty a forky repozitára implementujúce Material Design 3 systém. Pre naše účely postačia komponenty, ktoré sú súčasťou  tohto repozitára
+>info:> Projekt _@material/web_ je v stave _maintenance mode_. V [diskusii](https://github.com/material-components/material-web/discussions/5642) nájdete vysvetlenie aj odkazy na alternatívne projekty a forky repozitára implementujúce systém Material Design 3. Na účely tejto príručky postačia komponenty, ktoré sú súčasťou tohto repozitára.
 
-Vytvorte nový súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/<pfx>-appointment-list/<pfx>-appointment-list.ts` s týmto obsahom. 
+Vytvorte nový súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/<pfx>-appointment-list/<pfx>-appointment-list.ts` s týmto obsahom.
 
 ```ts
 
@@ -96,13 +95,13 @@ export class PfxAppointmentList extends LitElement {
 }
 ```
 
-ďalej vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/<pfx>-appointment-list/index.ts` (vstupný bod pre transpiláciu zdrojového kódu):
+Ďalej vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/<pfx>-appointment-list/index.ts` (vstupný bod pre transpiláciu zdrojového kódu):
 
 ```ts
 export * from "./<pfx>-appointment-list.js";
 ```
 
-a upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`
+A upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`:
 
 ```html
 <!doctype html>
@@ -112,36 +111,36 @@ a upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><pfx>-clinic-office-webc</title>
-    <link rel="stylesheet" href="./src/index.css" />  @__remove__@
-    <script type="module" src="/src/my-element.ts"></script>  @__remove__@
-    <script type="module" src="/src/components/<pfx>-appointment-list/index.ts"></script> @__add__@
+    <link rel="stylesheet" href="./src/index.css" />  @_remove_@
+    <script type="module" src="/src/my-element.ts"></script>  @_remove_@
+    <script type="module" src="/src/components/<pfx>-appointment-list/index.ts"></script> @_add_@
   </head>
   <body>
-    <my-element>  @__remove__@
-      <h1>Get started</h1>  @__remove__@
-    </my-element>  @__remove__@
-    <<pfx>-appointment-list></<pfx>-appointment-list>@__add__@
+    <my-element>  @_remove_@
+      <h1>Get started</h1>  @_remove_@
+    </my-element>  @_remove_@
+    <<pfx>-appointment-list></<pfx>-appointment-list>@_add_@
   </body>
 </html>
 ```
 
-Pokiaľ teraz vykonáte príkaz  `npm run dev` a otvoríte stránku [http://localhost:5173/] bude zobrazenie zoznamu pôsobiť defektne, najmä čo sa týka zobrazenia ikôn. Dôvodom, že väčšina [Design System] knižníc je závisla od globálne dostupných fontov, a takzvaných _[design tokens]_, čo sú vlastne len [CSS premenné][CSS variables]. Tieto fonty a CSS štýly s premennými, musia byť sprístupnené v dokumente `index.html`, V tomto prípade ich budeme generovať do stránky dynamicky pomocou skriptu, čo nám umožní ich jednoduchšie využitie pri použití platformy [Storybook]. 
+Ak teraz vykonáte príkaz `npm run dev` a otvoríte stránku [http://localhost:5173/], bude zobrazenie zoznamu pôsobiť chybne, najmä čo sa týka zobrazenia ikon. Dôvodom je, že väčšina knižníc [Design System] je závislá od globálne dostupných fontov a takzvaných _design tokens_, čo sú v podstate iba [CSS premenné](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties). Tieto fonty a CSS štýly s premennými musia byť sprístupnené v dokumente `index.html`. V tomto prípade ich vygenerujete do stránky dynamicky pomocou skriptu, čo vám umožní jednoduchšie ich využitie pri používaní platformy [Storybook].
 
->info:> Ideálnym postupom by bolo skonvertovať definíciu _design tokens_ z formátu [Design Tokens Format Module](https://www.designtokens.org/), napríklad pomocou nástroja [Style Dictionary]() takýto formát však v čase písania tohto návodu nebol pre [Material Design 3] k dispozícii. Namiesto toho využijeme knižnicu `@material/material-color-utilities` a tokeny dostupné z knižnice `@material\web`. Konkrétný spôsob aplikácie nastavení vzhľadu sa môže pre rôzne [Design Systems] líšiť, základným pravidlom pre umožnenie riadenia vzhľadu komponentov je používanie [CSS premenných][CSS variables] pre všetky štýly ktoré chceme aby mohol používateľ ovplyvňovať. 
+>info:> Ideálnym postupom by bolo konvertovať definíciu _design tokens_ z formátu [Design Tokens Format Module](https://www.designtokens.org/), napríklad pomocou nástroja [Style Dictionary](). Takýto formát však v čase písania tohto návodu nebol pre [Material Design 3] k dispozícii. Namiesto toho využite knižnicu `@material/material-color-utilities` a tokeny dostupné z knižnice `@material/web`. Konkrétny spôsob aplikácie nastavenia vzhľadu sa môže pre rôzne [Design Systems] líšiť. Základným pravidlom pre umožnenie riadenia vzhľadu komponentov je použitie [CSS premenných](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties) pre všetky štýly, ktoré má používateľ ovplyvňovať.
 
-V produkcii budú tieto štýly poskytnuté obálkou mikro frontend aplikácie, nasledujúce súbory preto umiest\ujeme do priečinka `${WAC_ROOT}/<pfx>-clinic-office-webc/dev`. Z dôvodu typovej kontroly preto najprv upravíme súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/tsconfig.json`:
+V produkcii budú tieto štýly poskytnuté obálkou mikrofrontendovej aplikácie. Nasledujúce súbory preto umiestnite do priečinka `${WAC_ROOT}/<pfx>-clinic-office-webc/dev`. Z dôvodu typovej kontroly najprv upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/tsconfig.json`:
 
 ```json
 {
   "compilerOptions": {
     ...
   },
-  "include": ["src"] @__remove__@
-  "include": ["src", "dev"] @__add__@
+  "include": ["src"] @_remove_@
+  "include": ["src", "dev"] @_add_@
 }
 ```
 
-Tiež upravíme konfiguráciu v súbore `${WAC_ROOT}/<pfx>-clinic-office-webc/vite.config.ts` a pridáme podporu pre preklad `scss` súborov
+Upravte tiež konfiguráciu v súbore `${WAC_ROOT}/<pfx>-clinic-office-webc/vite.config.ts` a pridajte podporu pre preklad súborov `scss`:
 
 ```ts
 ....
@@ -149,17 +148,17 @@ export default defineConfig({
   build: {
     ....
   },
-  css: {  @__add__@
-    preprocessorOptions: {  @__add__@
-      scss: { @__add__@
-        quietDeps: true,  @__add__@
-      },  @__add__@
-    },  @__add__@
-  },  @__add__@
+  css: {  @_add_@
+    preprocessorOptions: {  @_add_@
+      scss: { @_add_@
+        quietDeps: true,  @_add_@
+      },  @_add_@
+    },  @_add_@
+  },  @_add_@
 });
 ```
 
-Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/dev/m3-typescale.scss` pre zadefinovanie typografických token - veľkosti a štýly použitého písma na základe štýlov z knižnice `@material/web` 
+Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/dev/m3-typescale.scss` na zadefinovanie typografických tokenov – veľkostí a štýlov použitého písma – na základe štýlov z knižnice `@material/web`:
 
 ```scss
 @use '@material/web/typography/typeface';
@@ -211,7 +210,7 @@ $emphasized-weights: (
 }
 ```
 
-Ďalej vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/dev/m3-tokens.ts` ktorý vygeneruje _design tokens_ pre farebnú škálu Material Design 3 a aplikuje všetky štýly do aktuálneho dokumentu prehliadača: 
+Ďalej vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/dev/m3-tokens.ts`, ktorý vygeneruje _design tokens_ pre farebnú škálu [Material Design 3] a aplikuje všetky štýly do aktuálneho dokumentu prehliadača:
 
 ```ts
 import "./m3-typescale.scss";
@@ -325,10 +324,10 @@ sheet.replaceSync(`
   }
 `);
 
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]; @__important__@
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]; @_important_@
 ```
 
-Nakoniec upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`: 
+Nakoniec upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`:
 
 ```html
 <!doctype html>
@@ -338,7 +337,7 @@ Nakoniec upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`:
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><pfx>-clinic-office-webc</title>
-    <script type="module" src="/dev/m3-tokens.ts"></script> @__add__@
+    <script type="module" src="/dev/m3-tokens.ts"></script> @_add_@
     <script type="module" src="/src/components/<pfx>-appointment-list/index.ts"></script>
   </head>
   <body>
@@ -347,36 +346,36 @@ Nakoniec upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`:
 </html>
 ```
 
-V príkazovom riadku v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` znovu vykonajte príkaz
+V príkazovom riadku v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` znovu vykonajte príkaz:
 
 ```sh
 npm run dev 
 ```
 
-a otvorte v prehliadači stránku [http://localhost:5173]. Mali by ste vidieť nasledujúci obsah: 
+a otvorte v prehliadači stránku [http://localhost:5173]. Mali by ste vidieť nasledujúci obsah:
 
 ![Jednoduchý zoznam pacientov](02-01-simple-list.png)
 
 ## Vývoj s platformou [Storybook]
 
-Naším cieľom je vytvoriť sadu web komponetov, ktoré budeme integrovať do mikro frontend platformy. Namiesto toho aby sme zakaždým upravovali súbor `index.html` je vhodnejšie použiť systém, ktorý nám efektívne umožní pracovať s komponentami v rôznych situáciach a v rôznych kombináciach. K tomu použijeme knižnicu/aplikáciu [Storybook]. V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte nasledujúci príkaz:
+Vaším cieľom je vytvoriť sadu webových komponentov, ktoré budete integrovať do mikrofrontendovej platformy. Namiesto toho, aby ste zakaždým upravovali súbor `index.html`, je vhodnejšie použiť systém, ktorý vám umožní efektívne pracovať s komponentami v rôznych situáciách a kombináciách. Na tento účel použite knižnicu/aplikáciu [Storybook]. V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte nasledujúci príkaz:
 
 ```sh
 npm create storybook@latest
 ```
 
-na výzvy programu vyberte predvolené odpovede stlačením tlačidla `ENTER`. Následne vykonajte príkaz
+Na výzvy programu vyberte predvolené odpovede stlačením klávesu `ENTER`. Následne vykonajte príkaz:
 
 ```sh
 npm run storybook
 ```
 
->debug:>  Pokiaľ sa pri vykonávaní tohto príkazu zobrazí chyba `[PARSE_ERROR] Identifier "path" has already been declared` tak v súbore `${WAC_ROOT}/<pfx>-clinic-office-webc/vite.config.ts` odstráňte jeden z duplikovaných riadkov `import path from 'node:path';` a príkaz zopakujte.
+>build_circle:> Ak sa pri vykonávaní tohto príkazu zobrazí chyba `[PARSE_ERROR] Identifier "path" has already been declared`, odstráňte v súbore `${WAC_ROOT}/<pfx>-clinic-office-webc/vite.config.ts` jeden z duplicitných riadkov `import path from 'node:path';` a príkaz zopakujte.
 
-Po vykonaní tohto príkazu sa otvorí prehliadač so stránkou [http://localhost:6006] s obsahom vygenerovaným pri inštalácii [Storybook]. V priečinku projektu nájdete nové podpriečinky. Priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook` obsahuje konfiguračné súbory pre špecifické nastavenia projektu, priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/stories` obsahuje kód pre jednotlivé _stories_. V kontexte prostredia [Storybook] - a vo všeobecnosti v agilnom spôsobe vývoja - je _story_ (príbeh/požiadavka) opisom nejakej elementárnej funkcionality, ktorú má softvérový systém implementovať. Vytvoríme teraz nové _stories_ pre komponent `<pfx>-appointment-list`. 
+Po vykonaní tohto príkazu sa otvorí prehliadač so stránkou [http://localhost:6006] a obsahom vygenerovaným pri inštalácii [Storybook]. V priečinku projektu nájdete nové podpriečinky. Priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook` obsahuje konfiguračné súbory pre konkrétne nastavenia projektu a priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/stories` obsahuje kód pre jednotlivé _stories_. V kontexte prostredia [Storybook] – a vo všeobecnosti v agilnom spôsobe vývoja – je _story_ (príbeh/požiadavka) opisom elementárnej funkcionality, ktorú má softvérový systém implementovať. Vytvorte teraz nové _stories_ pre komponent `<pfx>-appointment-list`.
 
 
-Zmažte adresár `${WAC_ROOT}/<pfx>-clinic-office-webc/src/stories` a vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-list/<pfx>-appointment-list.stories.ts` s obsahom: 
+Zmažte adresár `${WAC_ROOT}/<pfx>-clinic-office-webc/src/stories` a vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-list/<pfx>-appointment-list.stories.ts` s obsahom:
 
 ```ts
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
@@ -398,7 +397,7 @@ export const Default: Story = {
 };
 ```
 
-Pokiaľ teraz obnovíte stránku storybook v prehliadači a prejdete do záložky _Appointments/Appointment List -> Docs_, zistíte že v storybook nie sú aplikované štýly [Material Design 3]. Pridahte do storybook tieto témy a možnosť prepínania medzi tmavou a svetlou témou. Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/decorators/with-theme.ts` s obsahom 
+Ak teraz obnovíte stránku Storybook v prehliadači a prejdete do záložky _Appointments/Appointment List -> Docs_, zistíte, že v Storybooku nie sú aplikované štýly [Material Design 3]. Pridajte do Storybooku tieto štýly a možnosť prepínania medzi tmavou a svetlou témou. Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/decorators/with-theme.ts` s obsahom:
 
 ```ts
 export const withTheme = (Story: any, context: any) => {
@@ -412,32 +411,32 @@ export const withTheme = (Story: any, context: any) => {
 };
 ```
 
-následne upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/preview.ts`: 
+Následne upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/preview.ts`:
 
 ```ts
 import { definePreview } from '@storybook/web-components-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
-import '../dev/m3-tokens';  @__add__@
-import { withTheme } from "./decorators/with-theme";  @__add__@
+import '../dev/m3-tokens';  @_add_@
+import { withTheme } from "./decorators/with-theme";  @_add_@
 
 export default definePreview({
-  initialGlobals: { theme: "light" },   @__add__@
-  globalTypes: {    @__add__@
-    theme: {    @__add__@
-      name: "Theme",    @__add__@
-      description: "Color scheme (CSS light-dark)",   @__add__@
-      toolbar: {    @__add__@
-        icon: "circlehollow",   @__add__@
-        items: [    @__add__@
-          { value: "light", title: "Light", icon: "sun" },    @__add__@
-          { value: "dark", title: "Dark", icon: "moon" },   @__add__@
-        ],    @__add__@
-        dynamicTitle: true,   @__add__@
-      },    @__add__@
-    },    @__add__@
-  },    @__add__@
-  decorators: [withTheme],    @__add__@
+  initialGlobals: { theme: "light" },   @_add_@
+  globalTypes: {    @_add_@
+    theme: {    @_add_@
+      name: "Theme",    @_add_@
+      description: "Color scheme (CSS light-dark)",   @_add_@
+      toolbar: {    @_add_@
+        icon: "circlehollow",   @_add_@
+        items: [    @_add_@
+          { value: "light", title: "Light", icon: "sun" },    @_add_@
+          { value: "dark", title: "Dark", icon: "moon" },   @_add_@
+        ],    @_add_@
+        dynamicTitle: true,   @_add_@
+      },    @_add_@
+    },    @_add_@
+  },    @_add_@
+  decorators: [withTheme],    @_add_@
   addons: [addonA11y(), addonDocs()],
   parameters: {
     ...
@@ -445,14 +444,14 @@ export default definePreview({
 });
 ```
 
-Pokiaľ už nebeží tak znova vykonajte príkaz 
+Ak ešte nebeží, znova vykonajte príkaz:
 
 ```sh
 npm run storybook
 ```
 
-V prehliadači otvorte stránku [http://127.0.0.1:6006/] a v bočnom navigačnom panely prejdite do záložky _Appointments/Appointment List -> Docs_ alebo _Appointments/Appointment List -> Default_. V prehliadači by ste mali vidieť obsah podobný tomuto
+V prehliadači otvorte stránku [http://localhost:6006/] a v bočnom navigačnom paneli prejdite do záložky _Appointments -> Appointment List -> Docs_ alebo _Appointments -> Appointment List -> Default_. V prehliadači by ste mali vidieť obsah podobný tomuto:
 
 ![Zoznam pacientov v Storybook](02-02-storybook.png)
 
-Všimnite si a vyskúšajte v hornom panely ovládaci prvok s nápisom _Light/Dark_, pomocou ktorého môžete riadiť predvolenú tému a overiť si vizuálnu správnosť komponentu pre oba varianty. 
+Všimnite si a v hornom paneli vyskúšajte ovládací prvok s nápisom _Light/Dark_, pomocou ktorého môžete riadiť predvolenú tému a overiť vizuálnu správnosť komponentu pre oba varianty.

@@ -1,10 +1,10 @@
-# Kompozitný komponent
+# Kompozitný komponent Office Workbench
 
-V tejto časti vytvoríte kompozitný web komponent, ktorý prepojí Appointments API s vizualizáciou termínov a zároveň bude využívať inú funkcionalitu dodanú mikrofrontend platformou. Pri vytváraní komponentu `<pfx>-appointment-list` ste použili elementy `patient-span` a `disease-span` u ktorých sa predpokladá, že môžu byť dodané ako web komponenty počas behu aplikácie. V tejto časti budeme využivať vlastnosti mikrofrontend platformy [Polyfea], ktorá bola vytvorená pre účely tohto predmetu a ktorá konfiguruje mikrofrontend aplikáciu s využitím nasadenia jednotlivých funkcionalít pomocou systému kubernetes. 
+V tejto časti vytvoríte kompozitný webový komponent, ktorý prepojí Appointments API s vizualizáciou termínov a zároveň využije inú funkcionalitu dodanú mikrofrontendovou platformou. Pri vytváraní komponentu `<pfx>-appointment-list` ste použili prvky `patient-span` a `disease-span`, pri ktorých sa predpokladá, že môžu byť počas behu aplikácie dodané ako webové komponenty. V tejto časti použijete vlastnosti mikrofrontendovej platformy [Polyfea], ktorá bola vytvorená na účely tohto predmetu a ktorá konfiguruje mikrofrontendovú aplikáciu využívajúcu nasadenie jednotlivých funkcionalít pomocou systému Kubernetes.
 
-## Kompozitný element
+## Kompozitný prvok
 
-Vytvorte priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/` a v ňom súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` s vizualizáciou nového elementu v storybook:  
+Vytvorte priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/` a v ňom súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` s vizualizáciou nového prvku v Storybooku:
 
 ```ts
 import { html } from "lit";
@@ -46,7 +46,7 @@ and patient and disease details using elements provided exterrnally
 };
 ```
 
-Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`
+Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`:
 
 ```ts
 import { LitElement, unsafeCSS } from "lit";
@@ -59,11 +59,11 @@ import "@material/web/icon/icon.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { AppointmentsApiController } from "../../controllers/appointments-api-controller";
 
-import styles from "./<pfx>-office-workbench.css?inline";  @__important__@
+import styles from "./<pfx>-office-workbench.css?inline";  @_important_@
 
 @customElement("<pfx>-office-workbench")
 export class PfxOfficeWorkbench extends LitElement {
-  static styles = unsafeCSS(styles);  @__important__@
+  static styles = unsafeCSS(styles);  @_important_@
 
   @property({ type: String, attribute: "api-endpoint" })
   apiEndpoint: string = "./<pfx>-api";
@@ -81,14 +81,14 @@ export class PfxOfficeWorkbench extends LitElement {
       : this.#apointmentController.appointments[this.selectedAppointmentIndex];
   }
 
-  #apointmentController = new AppointmentsApiController(this, () => ({  @__important__@
-    clinicOfficeId: this.clinicOfficeId,  @__important__@
-    appointmentBaseUrl: this.apiEndpoint,  @__important__@
-  }));  @__important__@
+  #apointmentController = new AppointmentsApiController(this, () => ({  @_important_@
+    clinicOfficeId: this.clinicOfficeId,  @_important_@
+    appointmentBaseUrl: this.apiEndpoint,  @_important_@
+  }));  @_important_@
 
   constructor() {
     super();
-    this.addEventListener(AppointmentEventType.Selected, (event: Event) => { @__important__@
+    this.addEventListener(AppointmentEventType.Selected, (event: Event) => { @_important_@
       const appointmentEvent = event as AppointmentEvent;
       this.selectedAppointmentIndex = appointmentEvent.detail.index;
     });
@@ -107,7 +107,7 @@ export class PfxOfficeWorkbench extends LitElement {
                 ? html`<div id="no-selection">Vyberte pacienta zo zoznamu</div>`
                 : html`
                     <md-outlined-card id="patient-card">
-                      <polyfea-context  @__important__@
+                      <polyfea-context  @_important_@
                         id="patient-details"
                         context-name="patient-details"
                         take="1"
@@ -119,7 +119,7 @@ export class PfxOfficeWorkbench extends LitElement {
                       </polyfea-context>
                     </md-outlined-card>
                     <md-outlined-card id="disease-card">
-                      <polyfea-context  @__important__@
+                      <polyfea-context  @_important_@
                         id="disease-card"
                         context-name="${this.#normalizeContextName(
                           this.#selectedAppointment?.primaryDisease || "generic",
@@ -145,7 +145,7 @@ export class PfxOfficeWorkbench extends LitElement {
               </div>
               <md-divider></md-divider>
               <div id="appointment-list-wrapper">
-                <<pfx>-appointment-list  @__important__@
+                <<pfx>-appointment-list  @_important_@
                   selected-item=${ifDefined(this.selectedAppointmentIndex)}
                   can-edit
                   can-remove
@@ -167,7 +167,7 @@ export class PfxOfficeWorkbench extends LitElement {
 
 ```
 
-Všimnite si, že v tomto prípade budeme používať CSS štýly z externého súboru. Tiež venujte pozornosť integrácii existujúceho komponentu `<pfx>-appointment-list` a triedy `AppointmentsApiController`. Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css`
+Všimnite si, že sa v tomto prípade použijú štýly CSS z externého súboru. Venujte pozornosť aj integrácii existujúceho komponentu `<pfx>-appointment-list` a triedy `AppointmentsApiController`. Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css`:
 
 ```css
 :host {
@@ -259,31 +259,31 @@ polyfea-context {
   }
 ```
 
-Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/index.ts` s obsahom
+Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/index.ts` s obsahom:
 
 ```ts
 export * from "./<pfx>-office-workbench.js";
 ```
 
-Uložte všetky súbory a v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz 
+Uložte všetky súbory a v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz:
 
 ```sh
 npm run storybook
 ```
 
-V ľavom navigačnom panely otvorte záložku _Clinic->Office Workbench->Default_ a v zozname objednávok zvoľte niektorú z načítaných objednávok. Mali by ste vidieť rozhranie podobné tomúto obrázku
+V ľavom navigačnom paneli otvorte záložku _Clinic -> Office Workbench -> Default_ a v zozname objednávok zvoľte niektorú z načítaných objednávok. Mali by ste vidieť rozhranie podobné tomuto obrázku:
 
 ![Office Workbench](06-01-office-workbench.png)
 
-Samotný zoznam objednávok je načítaný pomocou knižnice [msw], ktorú ste do projektu pridali v predchádzajúcej kapitole. 
+Samotný zoznam objednávok sa načítava pomocou knižnice [MSW], ktorú ste do projektu pridali v predchádzajúcej kapitole.
 
 ## Responsive design
 
-V hornom ovládacom panely [storybook] stlačte tlačidlo _Change viewport_ a prepnite zobrazenie do módu _Large mobile_
+V hornom ovládacom paneli [Storybook] stlačte tlačidlo _Change viewport_ a prepnite zobrazenie do režimu _Large mobile_:
 
 ![Tlačidlo Change Viewport](06-02-change-viewport.png)
 
-Po tejto voľbe sa zobrazenie v storybook prepne do módu zobrazenie ktorý zodpovedá zobrazeniu na väčšom mobilnom telefóne. Ako môžete vidieť, zobrazenie pôsobí deformovane a nečitateľne. v duchu konceptov [Responsive Design](https://www.figma.com/resource-library/responsive-website-design/) a [Mobile first](https://www.figma.com/resource-library/mobile-first-design/) upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts` 
+Po tejto voľbe sa zobrazenie v Storybooku prepne do režimu zodpovedajúceho zobrazeniu na väčšom mobilnom telefóne. Ako môžete vidieť, zobrazenie pôsobí deformovane a nečitateľne. V duchu konceptov [Responsive Design](https://www.figma.com/resource-library/responsive-website-design/) a [Mobile first](https://www.figma.com/resource-library/mobile-first-design/) upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`:
 ```ts
 import { LitElement, unsafeCSS } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
@@ -292,7 +292,7 @@ import { AppointmentEvent, AppointmentEventType } from "../<pfx>-appointment-lis
 import "@material/web/labs/card/outlined-card.js";
 import "@material/web/divider/divider.js";
 import "@material/web/icon/icon.js";
-import "@material/web/iconbutton/outlined-icon-button.js"; @__add__@
+import "@material/web/iconbutton/outlined-icon-button.js"; @_add_@
 import "@material/web/progress/circular-progress.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { AppointmentsApiController } from "../../controllers/appointments-api-controller";
@@ -322,12 +322,12 @@ export class PfxOfficeWorkbench extends LitElement {
                     </md-outlined-card>
                   `
             }            
-            <md-outlined-icon-button ?selected=${this.selectedAppointmentIndex!==undefined}     @__add__@
-              id="unselect"     @__add__@
-              @click=${() => (this.selectedAppointmentIndex = undefined)}       @__add__@
-            >       @__add__@
-              <md-icon>close</md-icon>      @__add__@
-            </md-outlined-icon-button>      @__add__@
+            <md-outlined-icon-button ?selected=${this.selectedAppointmentIndex!==undefined}     @_add_@
+              id="unselect"     @_add_@
+              @click=${() => (this.selectedAppointmentIndex = undefined)}       @_add_@
+            >       @_add_@
+              <md-icon>close</md-icon>      @_add_@
+            </md-outlined-icon-button>      @_add_@
 
             <md-outlined-card id="appointments-card" ?selected=${this.selectedAppointmentIndex !== undefined}>
              ...
@@ -338,7 +338,7 @@ export class PfxOfficeWorkbench extends LitElement {
 }
 ```
 
-a nahraďte obsah súboru `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css` obsahom optimalizovaným pre mobilné zariadenia
+a nahraďte obsah súboru `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css` obsahom optimalizovaným pre mobilné zariadenia:
 
 ```css
 /* mobile first layout */
@@ -445,53 +445,53 @@ polyfea-context {
 }
 ```
 
-Overte funkcionalitu používateľského rozhrania v storybook. V tomto prípade už rozhranie nepôsobí "stlačeno" a zlepšila sa čitasteľnosť informácií. V prípade komplexnejších rozhraní môžu byť zmeny v implementácii zásadnejšie, preto sa odporúča začínať návrh a implementaciu s prihliadnutím na zariadenia s najväčšími obmedzeniami v rámci požiadaviek na cieľovú skupinu používateľov. Opäť v storybook stlačte tlačidlo _Change viewport_ a zvoľte možnosť _Reset viewport_. Hoci je rozhranie stále funkčné, tentoraz pôsobí príliš "rozťahané". Dopl\te na koniec súboru `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css` nasledujúci obsah: 
+Overte funkcionalitu používateľského rozhrania v Storybooku. V tomto prípade už rozhranie nepôsobí „stlačeno“ a zlepšila sa čitateľnosť informácií. Pri zložitejších rozhraniach môžu byť zmeny v implementácii zásadnejšie, preto sa odporúča začínať návrh a implementáciu s prihliadnutím na zariadenia s najväčšími obmedzeniami v rámci požiadaviek cieľovej skupiny používateľov. V Storybooku opäť stlačte tlačidlo _Change viewport_ a zvoľte možnosť _Reset viewport_. Hoci je rozhranie stále funkčné, tentoraz pôsobí príliš „rozťahane“. Doplňte na koniec súboru `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css` nasledujúci obsah:
 
 ```css
 ...
-/**         @__add__@
- * Responsive layout for larger screens         @__add__@
- */         @__add__@
-@media (min-width: 600px) {         @__add__@
-  :host {           @__add__@
-    grid-template-rows: minmax(3rem, 10rem) 1fr;            @__add__@
-    grid-template-columns: minmax(15rem, 30rem) 1fr;            @__add__@
-    grid-template-areas:            @__add__@
-      "appointments patient"            @__add__@
-      "appointments disease";           @__add__@
-    gap: 0.5rem;            @__add__@
-  }         @__add__@
-            @__add__@
-  #appointments-card {          @__add__@
-    grid-area: appointments;            @__add__@
-  }         @__add__@
-            @__add__@
-  #appointments-card[selected] {            @__add__@
-    display: flex;          @__add__@
-  }         @__add__@
-            @__add__@
-  #no-selection {           @__add__@
-    display: block;         @__add__@
-    grid-row: 1 / span 2;           @__add__@
-    grid-column: 2;         @__add__@
-    margin: auto;           @__add__@
-    padding: 1rem;          @__add__@
-    text-align: center;         @__add__@
-  }         @__add__@
-            @__add__@
-  #unselect, #unselect[selected] {          @__add__@
-    display: none;          @__add__@
-  }         @__add__@
-}           @__add__@
+/**         @_add_@
+ * Responsive layout for larger screens         @_add_@
+ */         @_add_@
+@media (min-width: 600px) {         @_add_@
+  :host {           @_add_@
+    grid-template-rows: minmax(3rem, 10rem) 1fr;            @_add_@
+    grid-template-columns: minmax(15rem, 30rem) 1fr;            @_add_@
+    grid-template-areas:            @_add_@
+      "appointments patient"            @_add_@
+      "appointments disease";           @_add_@
+    gap: 0.5rem;            @_add_@
+  }         @_add_@
+            @_add_@
+  #appointments-card {          @_add_@
+    grid-area: appointments;            @_add_@
+  }         @_add_@
+            @_add_@
+  #appointments-card[selected] {            @_add_@
+    display: flex;          @_add_@
+  }         @_add_@
+            @_add_@
+  #no-selection {           @_add_@
+    display: block;         @_add_@
+    grid-row: 1 / span 2;           @_add_@
+    grid-column: 2;         @_add_@
+    margin: auto;           @_add_@
+    padding: 1rem;          @_add_@
+    text-align: center;         @_add_@
+  }         @_add_@
+            @_add_@
+  #unselect, #unselect[selected] {          @_add_@
+    display: none;          @_add_@
+  }         @_add_@
+}           @_add_@
 ```
 
-V tomto kóde ste na základe [_Media query_](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) zmenili rozloženie a spôsob zobrazenia jednotlivých prvkov používateľského rozhrania. Takýmto spôsobom by ste vedeli upraviť používateľské rozhranie pre rôzne situácia v ktorých je požadované zobrazovať informácie aplikácie (veľké obrazovky, tlač, mobilné zariadenia, a podobne)
+V tomto kóde ste na základe [Media Query](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) zmenili rozloženie a spôsob zobrazenia jednotlivých prvkov používateľského rozhrania. Týmto spôsobom môžete upraviť používateľské rozhranie pre rôzne situácie, v ktorých sa majú zobrazovať informácie aplikácie (veľké obrazovky, tlač, mobilné zariadenia a podobne).
 
-## Dialóg pre úpravu termínov
+## Dialóg na úpravu termínov
 
-Doteraz implementovaný kód zabezpečuje zobrazenie existujúcich termínov. Pre ich úpravu a vytváranie potrebujeme prvok rozhrania, ktorý umožní jednotlivé termíny upravovať. Vytvorte pre tento účel nový web komponent. 
+Doteraz implementovaný kód zabezpečuje zobrazenie existujúcich termínov. Na ich úpravu a vytváranie je potrebný prvok rozhrania, ktorý umožní jednotlivé termíny upravovať. Vytvorte na tento účel nový webový komponent.
 
-Vytvorte priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog` a v ňom súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/<pfx>-appointment-dialog.ts`
+Vytvorte priečinok `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog` a v ňom súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/<pfx>-appointment-dialog.ts`:
 
 ```ts
 import { LitElement, css, html, nothing } from "lit";
@@ -582,7 +582,7 @@ export class PfxAppointmentDialog extends LitElement {
     return !this.dateError && mdValid;
   }
 
-  async #handleSubmit(e: SubmitEvent) { @__important__@
+  async #handleSubmit(e: SubmitEvent) { @_important_@
     e.preventDefault();
     if (this.saving) return;
 
@@ -594,8 +594,8 @@ export class PfxAppointmentDialog extends LitElement {
       return;
     }
 
-    const event = new AsyncEvent(PfxAppointmentDialog.AsyncSaveEvent, { ...this.draft }); @__important__@
-    this.dispatchEvent(event); @__important__@
+    const event = new AsyncEvent(PfxAppointmentDialog.AsyncSaveEvent, { ...this.draft }); @_important_@
+    this.dispatchEvent(event); @_important_@
 
     // no async tasks attached by any listener
     if (!event.getPending()) {
@@ -643,7 +643,7 @@ export class PfxAppointmentDialog extends LitElement {
         <div slot="headline">${this.appointment ? "Upraviť termín" : "Nový termín"}</div>
 
         <form autofocus id="appointment-form" slot="content" novalidate @submit=${this.#handleSubmit} tabindex="-1">
-            <polyfea-context context-name="patient-picker-field" extra-value=${this.draft.patientId} extra-required> @__important__@
+            <polyfea-context context-name="patient-picker-field" extra-value=${this.draft.patientId} extra-required> @_important_@
                 <md-outlined-text-field
                     label="Identifikátor pacienta"
                     name="patientId"
@@ -662,7 +662,7 @@ export class PfxAppointmentDialog extends LitElement {
                 ></md-outlined-text-field>
           </polyfea-context>
 
-          <polyfea-context context-name="disease-picker-field" extra-value=${this.draft.primaryDisease}> @__important__@
+          <polyfea-context context-name="disease-picker-field" extra-value=${this.draft.primaryDisease}> @_important_@
             <md-outlined-text-field
                 label="Choroba"
                 name="primaryDisease"
@@ -832,7 +832,7 @@ export class PfxAppointmentDialog extends LitElement {
 }
 ```
 
-Všimnite si, že sa podobne ako v predchádzajúcom komponente spoliehame na to, že niektoré komponenty budú poskytnuté aplikačnou platformu pomocou elementov `polyfea-context`. Taktiež v tomto komponente nekomunikujeme priamo s Appointment API, ale pomocou asynchrónnej udalosti `AsyncEvent` očakávame, že túto komunikáciu zabezpečí nadradený komponent. Opäť, tento prístup umož\uje znovupoužiteľnosť a oddelenie zodpovedností medzi komponentami, čo zjednodušuje ich implementáciu, testovanie, a udržiavanie. Vytvorte teraz súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/async-event.ts` s implementáciou `AsyncEvent`
+Všimnite si, že sa podobne ako v predchádzajúcom komponente predpokladá, že niektoré komponenty poskytne aplikačná platforma prostredníctvom prvkov `polyfea-context`. Ani tento komponent nekomunikuje priamo s Appointments API, ale pomocou asynchrónnej udalosti `AsyncEvent` očakáva, že komunikáciu zabezpečí nadradený komponent. Tento prístup umožňuje opätovné použitie a oddelenie zodpovedností medzi komponentmi, čím sa zjednodušuje ich implementácia, testovanie a údržba. Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/async-event.ts` s implementáciou `AsyncEvent`:
 
 ```ts
 export class AsyncEvent<T = unknown> extends CustomEvent<T> {
@@ -851,7 +851,7 @@ export class AsyncEvent<T = unknown> extends CustomEvent<T> {
     this.signal = signal;
   }
 
-  waitUntil(promise: Promise<unknown>): void { @__important__@
+  waitUntil(promise: Promise<unknown>): void { @_important_@
     if (this.#dispatchClosed) {
       throw new DOMException(
         'waitUntil() must be called synchronously during event dispatch.',
@@ -869,9 +869,9 @@ export class AsyncEvent<T = unknown> extends CustomEvent<T> {
 }
 ```
 
-Za štandardných okolností je spracovanie udalostí v prehliadači synchrónne a okamžité. Táto implementácia napodobňuje aplikačné rozhranie [`ExtendedEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ExtendableEvent/waitUntil) a pomocou metódy `waitUntil` umožňuje konzumentovi udalostí informovať zdroj udalosti o prebiehajúcej asynchrónnej operácii na ktorej úspešné ukončenie by mal zdroj udalosti počkať pred ďalším pokračovaním. V metóde `PfxAppointmentDialog.#handleSubmit` sa takto čaká na úspešné uloženie údajov pred zavretím modálneho dialogu respektíve pred zobrazením prípadnej chybovej správy. 
+Za štandardných okolností je spracovanie udalostí v prehliadači synchrónne a okamžité. Táto implementácia napodobňuje aplikačné rozhranie [`ExtendableEvent`](https://developer.mozilla.org/en-US/docs/Web/API/ExtendableEvent/waitUntil) a pomocou metódy `waitUntil` umožňuje konzumentovi udalosti informovať zdroj udalosti o prebiehajúcej asynchrónnej operácii, na ktorej úspešné ukončenie má zdroj udalosti počkať pred ďalším pokračovaním. V metóde `PfxAppointmentDialog.#handleSubmit` sa tak čaká na úspešné uloženie údajov pred zatvorením modálneho dialógu alebo pred zobrazením prípadného chybového hlásenia.
 
-Pretože modálny dialóg bude po stlačení tlačidiel _Uložiť_ alebo _Zrušiť_ zavretý - neviditeľný pre používazteľ - vytvorte pomcný dekorátor pre storybook, ktorý tento dialóg umožní znovu otvoriť. Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/decorators/with-dialog-trigger.ts` s obsahom
+Pretože modálny dialóg bude po stlačení tlačidiel _Uložiť_ alebo _Zrušiť_ zatvorený, a teda pre používateľa neviditeľný, vytvorte pomocný dekorátor pre Storybook, ktorý umožní dialóg znova otvoriť. Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/.storybook/decorators/with-dialog-trigger.ts` s obsahom:
 
 ```ts
 import type { Decorator } from "@storybook/web-components-vite";
@@ -900,7 +900,7 @@ export const withDialogTrigger =
   `;
 ```
 
-Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/<pfx>-appointmenr-dialog.stories.ts` s obsahom
+Teraz vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/<pfx>-appointment-dialog.stories.ts` s obsahom:
 
 ```ts
 import { html } from "lit";
@@ -948,7 +948,7 @@ const meta = {
     "dialog-closed": fn(),
     appointment: existingAppointment,
   } satisfies StoryArgs,
-  decorators: [withDialogTrigger("<pfx>-appointment-dialog")], @__important__@
+  decorators: [withDialogTrigger("<pfx>-appointment-dialog")], @_important_@
   render: (args: StoryArgs) => html`
     <<pfx>-appointment-dialog
       ?open=${args.open}
@@ -1046,30 +1046,30 @@ The dialog is waiting until promise set to event.waitUntil is resolved before cl
 };
 ```
 
-Nakoniec vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/index.ts`
+Nakoniec vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-appointment-dialog/index.ts`:
 
 ```ts
 export * from "./<pfx>-appointment-dialog.js";
 ```
 
-uložte všetky súbory a v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz
+Uložte všetky súbory a v priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz:
 
 ```sh
 npm run storybook
 ```
 
-V rozhraní storybook prejdite na záložku _Appointment->Dialog_ a overte funkcionalitu novo vytvoreného komponentu. 
+V rozhraní Storybook prejdite na záložku _Appointment -> Dialog_ a overte funkcionalitu novovytvoreného komponentu.
 
-## Úprava termínov v komponent Office Workbench
+## Úprava termínov v komponente Office Workbench
 
-Otvorte teraz súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` a pridajte nové _stories_ pre očakávanú funkcionalitu: 
+Otvorte teraz súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` a pridajte nové _stories_ pre očakávanú funkcionalitu:
 
 ```ts
 import { html } from "lit";
-import { expect, waitFor } from "storybook/test";   @__remove__@
-import { deepQuerySelectorAll } from "shadow-dom-testing-library"; @__remove__@
-import { expect, waitFor, fireEvent } from "storybook/test"; @__add__@
-import { deepQuerySelectorAll, within } from "shadow-dom-testing-library";  @__add__@
+import { expect, waitFor } from "storybook/test";   @_remove_@
+import { deepQuerySelectorAll } from "shadow-dom-testing-library"; @_remove_@
+import { expect, waitFor, fireEvent } from "storybook/test"; @_add_@
+import { deepQuerySelectorAll, within } from "shadow-dom-testing-library";  @_add_@
 import "./<pfx>-office-workbench.js";
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
 ...
@@ -1077,65 +1077,65 @@ export const Default: Story = {
   ...
 };
 
-export const CreateAppointment: Story = {           @__add__@
-  parameters: {         @__add__@
-    docs: {         @__add__@
-      description: {            @__add__@
-        story: `            @__add__@
-Before storing new appointment, the user must fill in the patient and disease details. The          @__add__@
-workbench then saves the new appointment using Appointment controller.          @__add__@
-        `,          @__add__@
-      },            @__add__@
-    },          @__add__@
-  },            @__add__@
-            @__add__@
-  play: async ({ canvasElement, userEvent }) => {           @__add__@
-    const canvas = within(canvasElement);           @__add__@
-    await waitFor(() => {           @__add__@
-      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(4);          @__add__@
-    });         @__add__@
-            @__add__@
-    await userEvent.click(          @__add__@
-      canvas.getByShadowRole("button", { name: "Add appointment" }),            @__add__@
-    );          @__add__@
-            @__add__@
-    await userEvent.type(           @__add__@
-      canvas.getByShadowLabelText(/Identifikátor pacienta/),            @__add__@
-      "foxm",           @__add__@
-    );          @__add__@
-    await userEvent.type(           @__add__@
-      canvas.getByShadowLabelText(/Meno pacienta/),         @__add__@
-      "Marlene Fox",            @__add__@
-    );          @__add__@
-    await userEvent.type(           @__add__@
-      canvas.getByShadowLabelText(/Choroba/),           @__add__@
-      "vysoký tlak",            @__add__@
-    );          @__add__@
-            @__add__@
-    const start = canvas.getByShadowLabelText(/Dátum a čas/, {          @__add__@
-      selector: "input",            @__add__@
-    }) as HTMLInputElement;         @__add__@
-    fireEvent.input(start, {            @__add__@
-      target: { value: "2026-12-17T10:30" },            @__add__@
-    });         @__add__@
-            @__add__@
-    await userEvent.type(           @__add__@
-      canvas.getByShadowLabelText(/Odhadované trvanie/),            @__add__@
-      "30",         @__add__@
-    );          @__add__@
-    await userEvent.click(          @__add__@
-      canvas.getByShadowRole("button", { name: "Uložiť" }),         @__add__@
-    );          @__add__@
-            @__add__@
-    await waitFor(() => {           @__add__@
-      expect(canvas.queryByShadowText("Marlene Fox")).toBeInTheDocument();          @__add__@
-      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(5);          @__add__@
-    }, { timeout: 5000 });          @__add__@
-  },            @__add__@
-};          @__add__@
+export const CreateAppointment: Story = {           @_add_@
+  parameters: {         @_add_@
+    docs: {         @_add_@
+      description: {            @_add_@
+        story: `            @_add_@
+Before storing new appointment, the user must fill in the patient and disease details. The          @_add_@
+workbench then saves the new appointment using Appointment controller.          @_add_@
+        `,          @_add_@
+      },            @_add_@
+    },          @_add_@
+  },            @_add_@
+            @_add_@
+  play: async ({ canvasElement, userEvent }) => {           @_add_@
+    const canvas = within(canvasElement);           @_add_@
+    await waitFor(() => {           @_add_@
+      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(4);          @_add_@
+    });         @_add_@
+            @_add_@
+    await userEvent.click(          @_add_@
+      canvas.getByShadowRole("button", { name: "Add appointment" }),            @_add_@
+    );          @_add_@
+            @_add_@
+    await userEvent.type(           @_add_@
+      canvas.getByShadowLabelText(/Identifikátor pacienta/),            @_add_@
+      "foxm",           @_add_@
+    );          @_add_@
+    await userEvent.type(           @_add_@
+      canvas.getByShadowLabelText(/Meno pacienta/),         @_add_@
+      "Marlene Fox",            @_add_@
+    );          @_add_@
+    await userEvent.type(           @_add_@
+      canvas.getByShadowLabelText(/Choroba/),           @_add_@
+      "vysoký tlak",            @_add_@
+    );          @_add_@
+            @_add_@
+    const start = canvas.getByShadowLabelText(/Dátum a čas/, {          @_add_@
+      selector: "input",            @_add_@
+    }) as HTMLInputElement;         @_add_@
+    fireEvent.input(start, {            @_add_@
+      target: { value: "2026-12-17T10:30" },            @_add_@
+    });         @_add_@
+            @_add_@
+    await userEvent.type(           @_add_@
+      canvas.getByShadowLabelText(/Odhadované trvanie/),            @_add_@
+      "30",         @_add_@
+    );          @_add_@
+    await userEvent.click(          @_add_@
+      canvas.getByShadowRole("button", { name: "Uložiť" }),         @_add_@
+    );          @_add_@
+            @_add_@
+    await waitFor(() => {           @_add_@
+      expect(canvas.queryByShadowText("Marlene Fox")).toBeInTheDocument();          @_add_@
+      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(5);          @_add_@
+    }, { timeout: 5000 });          @_add_@
+  },            @_add_@
+};          @_add_@
 ```
 
-Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`
+Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`:
 
 ```ts
 import { LitElement, unsafeCSS } from "lit";
@@ -1146,24 +1146,24 @@ import "@material/web/labs/card/outlined-card.js";
 import "@material/web/divider/divider.js";
 import "@material/web/icon/icon.js";
 import "@material/web/iconbutton/outlined-icon-button.js";
-import "@material/web/iconbutton/filled-tonal-icon-button.js";  @__add__@
+import "@material/web/iconbutton/filled-tonal-icon-button.js";  @_add_@
 import { ifDefined } from "lit/directives/if-defined.js";
-import { AppointmentsApiController } from "../../controllers/appointments-api-controller"; @__remove__@
-import { AppointmentsApiController, type Appointment } from "../../controllers/appointments-api-controller.js"; @__add__@
+import { AppointmentsApiController } from "../../controllers/appointments-api-controller"; @_remove_@
+import { AppointmentsApiController, type Appointment } from "../../controllers/appointments-api-controller.js"; @_add_@
 
 import styles from "./<pfx>-office-workbench.css?inline";
-import { PfxAppointmentDialog } from "../<pfx>-appointment-dialog/<pfx>-appointment-dialog.js";     @__add__@
-import type { AsyncEvent } from "../../async-event.js";     @__add__@
-        @__add__@
-import "./../<pfx>-appointment-dialog/<pfx>-appointment-dialog.js"      @__add__@
+import { PfxAppointmentDialog } from "../<pfx>-appointment-dialog/<pfx>-appointment-dialog.js";     @_add_@
+import type { AsyncEvent } from "../../async-event.js";     @_add_@
+        @_add_@
+import "./../<pfx>-appointment-dialog/<pfx>-appointment-dialog.js"      @_add_@
 
 @customElement("<pfx>-office-workbench")
 export class PfxOfficeWorkbench extends LitElement {
   ...
   @state()
   private selectedAppointmentIndex: number | undefined = undefined;
-  #dialogAppointment?: Appointment;     @__add__@
-  @state() private openDialog: boolean = false;     @__add__@
+  #dialogAppointment?: Appointment;     @_add_@
+  @state() private openDialog: boolean = false;     @_add_@
   ...
 
   constructor() {
@@ -1172,16 +1172,16 @@ export class PfxOfficeWorkbench extends LitElement {
       const appointmentEvent = event as AppointmentEvent;
       this.selectedAppointmentIndex = appointmentEvent.detail.index;
     });
-    this.addEventListener(AppointmentEventType.Edit, (event: Event) => {            @__add__@
-      const appointmentEvent = event as AppointmentEvent;           @__add__@
-      this.#dialogAppointment = this.#apointmentController.appointments.find(           @__add__@
-        (a) => a.appointmentId === appointmentEvent.detail.appointmentId,           @__add__@
-      );            @__add__@
-      this.openDialog = !!this.#dialogAppointment;          @__add__@
-    });         @__add__@
-    this.addEventListener(PfxAppointmentDialog.AsyncSaveEvent, (ev) =>          @__add__@
-      this.#handleSaveAppointment(ev as AsyncEvent<Appointment>),           @__add__@
-    );          @__add__@
+    this.addEventListener(AppointmentEventType.Edit, (event: Event) => {            @_add_@
+      const appointmentEvent = event as AppointmentEvent;           @_add_@
+      this.#dialogAppointment = this.#apointmentController.appointments.find(           @_add_@
+        (a) => a.appointmentId === appointmentEvent.detail.appointmentId,           @_add_@
+      );            @_add_@
+      this.openDialog = !!this.#dialogAppointment;          @_add_@
+    });         @_add_@
+    this.addEventListener(PfxAppointmentDialog.AsyncSaveEvent, (ev) =>          @_add_@
+      this.#handleSaveAppointment(ev as AsyncEvent<Appointment>),           @_add_@
+    );          @_add_@
   }
 
   render() {
@@ -1197,15 +1197,15 @@ export class PfxOfficeWorkbench extends LitElement {
             <md-outlined-card id="appointments-card" ?selected=${this.selectedAppointmentIndex !== undefined}>
               <div class="card-header">
                 <div class="card-title">Zoznam objednaných pacientov</div>
-                <md-filled-tonal-icon-button        @__add__@
-                  aria-label="Add appointment"      @__add__@
-                  @click=${() => {      @__add__@
-                    this.#dialogAppointment = undefined;        @__add__@
-                    this.openDialog = true;     @__add__@
-                  }}        @__add__@
-                >       @__add__@
-                  <md-icon>add</md-icon>        @__add__@
-                </md-filled-tonal-icon-button>      @__add__@
+                <md-filled-tonal-icon-button        @_add_@
+                  aria-label="Add appointment"      @_add_@
+                  @click=${() => {      @_add_@
+                    this.#dialogAppointment = undefined;        @_add_@
+                    this.openDialog = true;     @_add_@
+                  }}        @_add_@
+                >       @_add_@
+                  <md-icon>add</md-icon>        @_add_@
+                </md-filled-tonal-icon-button>      @_add_@
               </div>
               <md-divider></md-divider>
               <div id="appointment-list-wrapper">
@@ -1217,11 +1217,11 @@ export class PfxOfficeWorkbench extends LitElement {
               </div>
             </md-outlined-card>
 
-            <<pfx>-appointment-dialog     @__add__@
-              ?open=${this.openDialog}      @__add__@
-              .appointment=${this.#dialogAppointment}       @__add__@
-              @dialog-closed=${() => (this.openDialog = false)}     @__add__@
-            ></<pfx>-appointment-dialog>      @__add__@
+            <<pfx>-appointment-dialog     @_add_@
+              ?open=${this.openDialog}      @_add_@
+              .appointment=${this.#dialogAppointment}       @_add_@
+              @dialog-closed=${() => (this.openDialog = false)}     @_add_@
+            ></<pfx>-appointment-dialog>      @_add_@
           `;
   }
 
@@ -1229,73 +1229,73 @@ export class PfxOfficeWorkbench extends LitElement {
     ...
   }
 
-  #handleSaveAppointment(event: AsyncEvent<Appointment>) {          @__add__@
-    if (!event.detail) {            @__add__@
-      event.waitUntil(Promise.reject(new Error("No appointment detail provided")));         @__add__@
-    } else if (event.detail.appointmentId === undefined) {          @__add__@
-      event.waitUntil(          @__add__@
-        this.#apointmentController.createAppointment({          @__add__@
-          clinicOfficeId: this.clinicOfficeId,          @__add__@
-          ...event.detail,          @__add__@
-        }),         @__add__@
-      );            @__add__@
-    } else {            @__add__@
-      event.waitUntil(          @__add__@
-        this.#apointmentController.updateAppointment({          @__add__@
-          clinicOfficeId: this.clinicOfficeId,          @__add__@
-          ...event.detail,          @__add__@
-        }),         @__add__@
-      );            @__add__@
-    }           @__add__@
-  }         @__add__@
+  #handleSaveAppointment(event: AsyncEvent<Appointment>) {          @_add_@
+    if (!event.detail) {            @_add_@
+      event.waitUntil(Promise.reject(new Error("No appointment detail provided")));         @_add_@
+    } else if (event.detail.appointmentId === undefined) {          @_add_@
+      event.waitUntil(          @_add_@
+        this.#apointmentController.createAppointment({          @_add_@
+          clinicOfficeId: this.clinicOfficeId,          @_add_@
+          ...event.detail,          @_add_@
+        }),         @_add_@
+      );            @_add_@
+    } else {            @_add_@
+      event.waitUntil(          @_add_@
+        this.#apointmentController.updateAppointment({          @_add_@
+          clinicOfficeId: this.clinicOfficeId,          @_add_@
+          ...event.detail,          @_add_@
+        }),         @_add_@
+      );            @_add_@
+    }           @_add_@
+  }         @_add_@
 }
 ```
 
-Uložte všetky súbory a v storybook overte funkčnosť pridanej funkcionality v záložke _Clinic -> Office Workbench -> Create Appointment_. 
+Uložte všetky súbory a v Storybooku overte funkčnosť pridanej funkcionality v záložke _Clinic -> Office Workbench -> Create Appointment_.
 
 ## Odstránenie termínu
 
-Ďalšia funkcionalita ktorú potrebujete implementovať je odstránenie termínu zo zoznamu. Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` a doplňte ďaľšiu _story_
+Ďalšia funkcionalita, ktorú potrebujete implementovať, je odstránenie termínu zo zoznamu. Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.stories.ts` a doplňte ďalšie _story_:
 
 ```ts
 ...
-export const RemoveAppointment: Story = {       @__add__@
-  parameters: {     @__add__@
-    docs: {     @__add__@
-      description: {        @__add__@
-        story: `        @__add__@
-On removal the workbench deletes the selected appointment using Appointment controller. The list        @__add__@
-is refreshed within the controller automatically.       @__add__@
-        `,      @__add__@
-      },        @__add__@
-    },      @__add__@
-  },        @__add__@
-        @__add__@
-  play: async ({ canvasElement, userEvent }) => {       @__add__@
-    const canvas = within(canvasElement);       @__add__@
-    await waitFor(() => {       @__add__@
-      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(4);      @__add__@
-    });     @__add__@
-    const firstAppointment = within(        @__add__@
-      deepQuerySelectorAll(canvasElement, "md-list-item")[0],       @__add__@
-    );      @__add__@
-        @__add__@
-    await userEvent.click(      @__add__@
-      firstAppointment.getByShadowRole("listitem"),     @__add__@
-    );      @__add__@
-    await userEvent.click(      @__add__@
-      canvas.getByShadowRole("button", { name: "Remove appointment" }),     @__add__@
-    );      @__add__@
-        @__add__@
-    await waitFor(() => {       @__add__@
-      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(3);      @__add__@
-    });     @__add__@
-    await expect(canvas.queryByShadowText("Viktor Talis")).not.toBeInTheDocument();     @__add__@
-  },        @__add__@
-};      @__add__@
+export const RemoveAppointment: Story = {       @_add_@
+  parameters: {     @_add_@
+    docs: {     @_add_@
+      description: {        @_add_@
+        story: `        @_add_@
+On removal the workbench deletes the selected appointment using Appointment controller. The list        @_add_@
+is refreshed within the controller automatically.       @_add_@
+        `,      @_add_@
+      },        @_add_@
+    },      @_add_@
+  },        @_add_@
+        @_add_@
+  play: async ({ canvasElement, userEvent }) => {       @_add_@
+    const canvas = within(canvasElement);       @_add_@
+    await waitFor(() => {       @_add_@
+      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(4);      @_add_@
+    });     @_add_@
+    const firstAppointment = within(        @_add_@
+      deepQuerySelectorAll(canvasElement, "md-list-item")[0],       @_add_@
+    );      @_add_@
+        @_add_@
+    await userEvent.click(      @_add_@
+      firstAppointment.getByShadowRole("listitem"),     @_add_@
+    );      @_add_@
+    await userEvent.click(      @_add_@
+      canvas.getByShadowRole("button", { name: "Remove appointment" }),     @_add_@
+    );      @_add_@
+        @_add_@
+    await waitFor(() => {       @_add_@
+      expect(deepQuerySelectorAll(canvasElement, "md-list-item")).toHaveLength(3);      @_add_@
+    });     @_add_@
+    await expect(canvas.queryByShadowText("Viktor Talis")).not.toBeInTheDocument();     @_add_@
+  },        @_add_@
+};      @_add_@
 ```
 
-Otvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts` a upravte ho
+Otvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts` a upravte ho:
 
 ```ts
 ...
@@ -1307,15 +1307,15 @@ export class PfxOfficeWorkbench extends LitElement {
   private selectedAppointmentIndex: number | undefined = undefined;
   #dialogAppointment?: Appointment;
   @state() private openDialog: boolean = false;
-  @state() private removingAppointment: boolean = false;        @__add__@
-  @state() private errorMessage?: string;       @__add__@
+  @state() private removingAppointment: boolean = false;        @_add_@
+  @state() private errorMessage?: string;       @_add_@
   ...
 
   constructor() {
     ...
-    this.addEventListener(AppointmentEventType.Remove, (event: Event) =>        @__add__@
-      this.#handleRemoveAppointment(event as AppointmentEvent),     @__add__@
-    );      @__add__@
+    this.addEventListener(AppointmentEventType.Remove, (event: Event) =>        @_add_@
+      this.#handleRemoveAppointment(event as AppointmentEvent),     @_add_@
+    );      @_add_@
   }
 
   render() {
@@ -1333,22 +1333,22 @@ export class PfxOfficeWorkbench extends LitElement {
               @dialog-closed=${() => (this.openDialog = false)}
             ></<pfx>-appointment-dialog>
 
-            <md-dialog      @__add__@
-              ?open=${this.removingAppointment}     @__add__@
-              @cancel=${(e: Event) => e.preventDefault()}       @__add__@
+            <md-dialog      @_add_@
+              ?open=${this.removingAppointment}     @_add_@
+              @cancel=${(e: Event) => e.preventDefault()}       @_add_@
             >
-              <div slot="content" style="display: flex; align-items: center; gap: 16px;">       @__add__@
-                <md-circular-progress indeterminate></md-circular-progress>     @__add__@
-                <span>Odstraňujem termín…</span>        @__add__@
-              </div>        @__add__@
-            </md-dialog>        @__add__@
-            <div id="error-alert" ?visible=${!!this.errorMessage}>      @__add__@
-              <md-elevation></md-elevation>     @__add__@
-              <div id="error-alert-content">        @__add__@
-                <md-icon>error</md-icon>        @__add__@
-                ${this.errorMessage ?? ""}      @__add__@
-              </div>        @__add__@
-            </div>      @__add__@
+              <div slot="content" style="display: flex; align-items: center; gap: 16px;">       @_add_@
+                <md-circular-progress indeterminate></md-circular-progress>     @_add_@
+                <span>Odstraňujem termín…</span>        @_add_@
+              </div>        @_add_@
+            </md-dialog>        @_add_@
+            <div id="error-alert" ?visible=${!!this.errorMessage}>      @_add_@
+              <md-elevation></md-elevation>     @_add_@
+              <div id="error-alert-content">        @_add_@
+                <md-icon>error</md-icon>        @_add_@
+                ${this.errorMessage ?? ""}      @_add_@
+              </div>        @_add_@
+            </div>      @_add_@
           `;
 
           
@@ -1362,27 +1362,27 @@ export class PfxOfficeWorkbench extends LitElement {
     ...
   }
 
-  #handleRemoveAppointment(event: AppointmentEvent) {       @__add__@
-    const appointmentEvent = event as AppointmentEvent;     @__add__@
-    this.removingAppointment = true;        @__add__@
-    this.#apointmentController      @__add__@
-      .deleteAppointment({      @__add__@
-        clinicOfficeId: this.clinicOfficeId,        @__add__@
-        appointmentId: appointmentEvent.detail.appointmentId,       @__add__@
-      })        @__add__@
-      .catch((error) => {       @__add__@
-        this.errorMessage = `Chyba pri odstraňovaní termínu ${appointmentEvent.detail.appointmentId}: ${error.message ?? error}`;       @__add__@
-        setTimeout(() => (this.errorMessage = undefined), 5000);        @__add__@
-        console.error("Failed to delete appointment:", error);      @__add__@
-      })        @__add__@
-      .finally(() => {      @__add__@
-        this.removingAppointment = false;       @__add__@
-      });       @__add__@
-  }     @__add__@
+  #handleRemoveAppointment(event: AppointmentEvent) {       @_add_@
+    const appointmentEvent = event as AppointmentEvent;     @_add_@
+    this.removingAppointment = true;        @_add_@
+    this.#apointmentController      @_add_@
+      .deleteAppointment({      @_add_@
+        clinicOfficeId: this.clinicOfficeId,        @_add_@
+        appointmentId: appointmentEvent.detail.appointmentId,       @_add_@
+      })        @_add_@
+      .catch((error) => {       @_add_@
+        this.errorMessage = `Chyba pri odstraňovaní termínu ${appointmentEvent.detail.appointmentId}: ${error.message ?? error}`;       @_add_@
+        setTimeout(() => (this.errorMessage = undefined), 5000);        @_add_@
+        console.error("Failed to delete appointment:", error);      @_add_@
+      })        @_add_@
+      .finally(() => {      @_add_@
+        this.removingAppointment = false;       @_add_@
+      });       @_add_@
+  }     @_add_@
 }
 ```
 
-Otvorte a upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css`
+Otvorte a upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.css`:
 
 ```css
 ...
@@ -1390,44 +1390,44 @@ polyfea-context {
   display: contents;
 }
 
-#error-alert {      @__add__@
-  position: fixed;      @__add__@
-  bottom: 2rem;     @__add__@
-  right: 2rem;      @__add__@
-  min-height: 4rem;     @__add__@
-  max-height: 80vh;     @__add__@
-  min-width: 20rem;     @__add__@
-  max-width: 80vw;      @__add__@
-  padding: 1rem;        @__add__@
-  background: var(--md-sys-color-error-container);      @__add__@
-  color: var(--md-sys-color-error);     @__add__@
-  border-radius: var(--md-sys-shape-corner-medium);     @__add__@
-  --md-elevation-level: 3;      @__add__@
-  display: flex;        @__add__@
-  flex-direction: column;       @__add__@
-  justify-content: center;      @__add__@
-  align-items: center;      @__add__@
-        @__add__@
-  opacity: 0;       @__add__@
-  transform: translateY(1rem);      @__add__@
-  pointer-events: none;     @__add__@
-  transition:       @__add__@
-    opacity 250ms ease,     @__add__@
-    transform 250ms ease;       @__add__@
-}       @__add__@
-        @__add__@
-#error-alert[visible] {     @__add__@
-  opacity: 1;       @__add__@
-  transform: translateY(0);     @__add__@
-  pointer-events: auto;     @__add__@
-}       @__add__@
-        @__add__@
-#error-alert-content {      @__add__@
-  display: flex;        @__add__@
-  align-items: center;      @__add__@
-  gap: 0.5rem;      @__add__@
-  margin: auto;     @__add__@
-}       @__add__@
+#error-alert {      @_add_@
+  position: fixed;      @_add_@
+  bottom: 2rem;     @_add_@
+  right: 2rem;      @_add_@
+  min-height: 4rem;     @_add_@
+  max-height: 80vh;     @_add_@
+  min-width: 20rem;     @_add_@
+  max-width: 80vw;      @_add_@
+  padding: 1rem;        @_add_@
+  background: var(--md-sys-color-error-container);      @_add_@
+  color: var(--md-sys-color-error);     @_add_@
+  border-radius: var(--md-sys-shape-corner-medium);     @_add_@
+  --md-elevation-level: 3;      @_add_@
+  display: flex;        @_add_@
+  flex-direction: column;       @_add_@
+  justify-content: center;      @_add_@
+  align-items: center;      @_add_@
+        @_add_@
+  opacity: 0;       @_add_@
+  transform: translateY(1rem);      @_add_@
+  pointer-events: none;     @_add_@
+  transition:       @_add_@
+    opacity 250ms ease,     @_add_@
+    transform 250ms ease;       @_add_@
+}       @_add_@
+        @_add_@
+#error-alert[visible] {     @_add_@
+  opacity: 1;       @_add_@
+  transform: translateY(0);     @_add_@
+  pointer-events: auto;     @_add_@
+}       @_add_@
+        @_add_@
+#error-alert-content {      @_add_@
+  display: flex;        @_add_@
+  align-items: center;      @_add_@
+  gap: 0.5rem;      @_add_@
+  margin: auto;     @_add_@
+}       @_add_@
 
 /**
  * Responsive layout for larger screens
@@ -1437,11 +1437,11 @@ polyfea-context {
 }
 ```
 
-Podobne ako pri úprave a vytváraní termínu aj v tomto prípade počas komunikácie s Appointment API ponecháme zobrazený modálny dialóg a v prípade zlyhania upozorníme používateľa na problém dočasnou notifikáciou v pravom spodnom rohu. Vykonajte príkaz `npm run storybook` a v storybook záložke _Clinic -> Office Workbench -> Remove Appointment_ overte pridanú funkcionalitu.
+Podobne ako pri úprave a vytváraní termínu ponechajte aj v tomto prípade počas komunikácie s Appointments API zobrazený modálny dialóg a pri zlyhaní upozornite používateľa na problém dočasným oznámením v pravom dolnom rohu. Vykonajte príkaz `npm run storybook` a v záložke Storybooku _Clinic -> Office Workbench -> Remove Appointment_ overte pridanú funkcionalitu.
 
-## Podpora odkazov k jednotlivým termínom
+## Podpora odkazov na jednotlivé termíny
 
-Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html` 
+Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`:
 
 ```html
 <!doctype html>
@@ -1463,30 +1463,30 @@ Upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/index.html`
         resetInmemoryAppointments();
         const worker = setupWorker(...appointmentHandlers.inmemory);
         await worker.start({onUnhandledRequest: 'bypass',});
-        // Import the office workbench component after msw handlers are active      @__add__@
-        await import ("./src/components/<pfx>-office-workbench/index.ts")     @__add__@
+        // Import the office workbench component after msw handlers are active      @_add_@
+        await import ("./src/components/<pfx>-office-workbench/index.ts")     @_add_@
       }
     </script>
   </head>
   <body>  
-    <<pfx>-appointment-list></<pfx>-appointment-list> @__remove__@
-    <<pfx>-office-workbench></<pfx>-office-workbench>  @__add__@
+    <<pfx>-appointment-list></<pfx>-appointment-list> @_remove_@
+    <<pfx>-office-workbench></<pfx>-office-workbench>  @_add_@
   </body>
 </html>
 
 ```
 
-V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc/` vykonajte príkaz
+V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc/` vykonajte príkaz:
 
 ```sh
 npm run dev
 ```
 
->info:> Storybook zobrazuje komponent v internom elemente `iframe`, ktorého URL nie je v prehliadači viditeľné, pre demonštráciu funkcionality preto použijeme vývojarský server. 
+>info:> Storybook zobrazuje komponent v internom prvku `iframe`, ktorého URL nie je v prehliadači viditeľná. Na demonštráciu funkcionality preto použite vývojový server.
 
-V prehliadači otvorte stránku [http://localhost:5173/](http://localhost:5173/). Vyberte ľubovoľný termín a znovu načítajte stránku (CTRL+R/F5). Ako môžete vidieť, pretože zvolený termín nie je reflektovaný v adrese stránky po opätovnom načítaní sa zobrazí komponent bez zvoleného termínu. To môže byť pre používateľa nežiadúce, najmä ak predpokladáme komplexnejšiu navigáciu medzi vytvorenou aplikáciou/stránkou a externými stránkami prípadne ak očakávame používanie odkazov pre navigáciu ku konkrétnemu termínu. Je preto žiadúce aby zvolený termín bol nejakým spôsobom premietnutý do adresy (URL) zobrazovanej stránky. V tomto prípade bude stav komponentu reflektovaný ako [identifikátor fragmentu stránky](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#anchor). Druhou možnosťou by bolo zakódovať túto informáciu ako segment cesty v URL. 
+V prehliadači otvorte stránku [http://localhost:5173/](http://localhost:5173/). Vyberte ľubovoľný termín a znova načítajte stránku (`CTRL+R`/`F5`). Zvolený termín nie je premietnutý do adresy stránky, preto sa po opätovnom načítaní zobrazí komponent bez zvoleného termínu. To môže byť pre používateľa nežiadúce, najmä ak sa predpokladá zložitejšia navigácia medzi aplikáciou alebo stránkou a externými stránkami, prípadne ak sa majú používať odkazy na navigáciu ku konkrétnemu termínu. Je preto vhodné, aby bol zvolený termín premietnutý do adresy (URL) zobrazenej stránky. V tomto prípade sa stav komponentu premietne ako [identifikátor fragmentu stránky](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#anchor). Ďalšou možnosťou by bolo zakódovať túto informáciu ako segment cesty v URL.
 
-K ovládaniu adresy stránky a navigácie medzi jej stavmi - bez nutnosti opakovaného načítavania celej stránky - budeme využívať [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) prehliadača. Najprv vytvoríme novú implementáciu rozhrania [`ReactiveController](https://lit.dev/docs/composition/controllers/). Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/controllers/hash-state-controller.ts` s obsahom
+Na ovládanie adresy stránky a navigáciu medzi jej stavmi bez potreby opätovného načítania celej stránky použite [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) prehliadača. Najprv vytvorte novú implementáciu rozhrania [`ReactiveController`](https://lit.dev/docs/composition/controllers/). Vytvorte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/controllers/hash-state-controller.ts` s obsahom:
 
 ```ts
 import { type ReactiveController, type ReactiveControllerHost } from 'lit';
@@ -1501,7 +1501,7 @@ export class HashStateController implements ReactiveController {
     this.#host = host;
     this.#key = key;
     this.#defaultValue = defaultValue;
-    this.#value = this.#readFromUrl(window.location.href) ?? defaultValue; @__important__@
+    this.#value = this.#readFromUrl(window.location.href) ?? defaultValue; @_important_@
     host.addController(this);
   }
 
@@ -1517,9 +1517,9 @@ export class HashStateController implements ReactiveController {
   }
 
   hostConnected() {
-    window.navigation?.addEventListener('currententrychange', this.#handleEntryChange); @__important__@
+    window.navigation?.addEventListener('currententrychange', this.#handleEntryChange); @_important_@
     // sync url#hash on initial connection
-    this.#syncFromCurrentUrl(); @__important__@
+    this.#syncFromCurrentUrl(); @_important_@
   }
 
   hostDisconnected() {
@@ -1531,7 +1531,7 @@ export class HashStateController implements ReactiveController {
   };
 
   #syncFromCurrentUrl() {
-    const url = window.navigation?.currentEntry?.url ?? window.location.href; @__important__@
+    const url = window.navigation?.currentEntry?.url ?? window.location.href; @_important_@
     const hashValue = this.#readFromUrl(url) ?? this.#defaultValue;
     if (this.#value !== hashValue) {
       this.#value = hashValue;
@@ -1548,7 +1548,7 @@ export class HashStateController implements ReactiveController {
   #writeToHash(val: string) {
     const url = new URL(window.location.href);
     // hash is interpreted as query string to allow state combitation from various components on the page
-    const params = new URLSearchParams(url.hash.slice(1)); @__important__@
+    const params = new URLSearchParams(url.hash.slice(1)); @_important_@
 
     if (!val || val === this.#defaultValue) {
       params.delete(this.#key);
@@ -1562,7 +1562,7 @@ export class HashStateController implements ReactiveController {
     if (url.hash === newHash) return;
 
     url.hash = newHash;    
-    window.navigation.navigate(url.toString(), { @__important__@
+    window.navigation.navigate(url.toString(), { @_important_@
       // no back navigation entry will be created on selection change, 
       // use "push" if you want navigate over selection changes
       history: 'replace', 
@@ -1572,37 +1572,37 @@ export class HashStateController implements ReactiveController {
 }
 ```
 
-Táto trieda počúva na zmeny v [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) a snaží sa zrkadliť prenesený stav podľa konfigurovaného kľúča `#key` v premennej `value`, obdobne pokiaľ sa zmení hodnota premennej `value` tak zmenu stavu zapíše do fragmentu (_hash_) URL stránky. obsah fragmentu je pre potreby aplikácie reprezentovaný vo formáte zhodného s formátom pre [parametre](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#parameters) URL, čo umožňuje kombinovať v adrese stránky stav rôznych komponentov. (_Parameter URL pre účely zachovania stavu stránky nie je vhodné používať, keďže ich server pri odpovedi z adresy odstráni_)
+Táto trieda sleduje zmeny v [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) a snaží sa zrkadliť prenesený stav podľa nakonfigurovaného kľúča `#key` v premennej `value`. Ak sa zmení hodnota premennej `value`, stav sa podobne zapíše do fragmentu (_hash_) URL stránky. Obsah fragmentu je pre potreby aplikácie reprezentovaný vo formáte zhodnom s formátom [parametrov](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL#parameters) URL, čo umožňuje kombinovať v adrese stránky stav rôznych komponentov. Parametre URL nie je vhodné používať na zachovanie stavu stránky, pretože ich server pri odpovedi odstráni z adresy.
 
-Teraz upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`
+Teraz upravte súbor `${WAC_ROOT}/<pfx>-clinic-office-webc/src/components/<pfx>-office-workbench/<pfx>-office-workbench.ts`:
 
 ```ts
 ...
-import { HashStateController } from "../../controllers/hash-state-controller.js"; @__add__@
+import { HashStateController } from "../../controllers/hash-state-controller.js"; @_add_@
 
 @customElement("<pfx>-office-workbench")
 export class PfxOfficeWorkbench extends LitElement {
   ...
 
-  get selectedAppointmentIndex(): number | undefined {          @__add__@
-    const appointmentId = this.#hashStateController.value;          @__add__@
-    // naive approach: just find the index by appointmentId, assumes all appointments are loaded.           @__add__@
-    // In case of paging we have to either manage "page" state or fetch the specific appointment by ID          @__add__@
-    const index = this.#apointmentController.appointments.findIndex(            @__add__@
-      (a) => a.appointmentId === appointmentId,         @__add__@
-    );          @__add__@
-    return index !== -1 ? index : undefined;            @__add__@
-  };            @__add__@
-  set selectedAppointmentIndex(index: number | undefined) {         @__add__@
-    this.#hashStateController.value = index === undefined ? "" : this.#apointmentController.appointments[index].appointmentId;          @__add__@
-  }         @__add__@
+  get selectedAppointmentIndex(): number | undefined {          @_add_@
+    const appointmentId = this.#hashStateController.value;          @_add_@
+    // naive approach: just find the index by appointmentId, assumes all appointments are loaded.           @_add_@
+    // In case of paging we have to either manage "page" state or fetch the specific appointment by ID          @_add_@
+    const index = this.#apointmentController.appointments.findIndex(            @_add_@
+      (a) => a.appointmentId === appointmentId,         @_add_@
+    );          @_add_@
+    return index !== -1 ? index : undefined;            @_add_@
+  };            @_add_@
+  set selectedAppointmentIndex(index: number | undefined) {         @_add_@
+    this.#hashStateController.value = index === undefined ? "" : this.#apointmentController.appointments[index].appointmentId;          @_add_@
+  }         @_add_@
 
   #apointmentController = new AppointmentsApiController(this, () => ({
     clinicOfficeId: this.clinicOfficeId,
     appointmentBaseUrl: this.apiEndpoint,
   }));
 
-  #hashStateController = new HashStateController(this, "appointment", ""); @__add__@
+  #hashStateController = new HashStateController(this, "appointment", ""); @_add_@
 
   constructor() {
     ...
@@ -1611,17 +1611,17 @@ export class PfxOfficeWorkbench extends LitElement {
 }
 ```
 
-V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz
+V priečinku `${WAC_ROOT}/<pfx>-clinic-office-webc` vykonajte príkaz:
 
 ```sh
 npm run dev
 ```
 
-a v prehliadači otvorte stránku [http://localhost:5173/](http://localhost:5173/). Vyberte niektorý z termínov a všimnite si ako sa zmenila adresa stránky. Skúste opätovne načítať stránku so zmenenou adresou prípadne ju vložiť do riadka adresy na novom okne prehliadača. V oboch prípadoch sa stav zvoleného termínu prenesie a daný termín bude zvolený. 
+a v prehliadači otvorte stránku [http://localhost:5173/](http://localhost:5173/). Vyberte niektorý z termínov a všimnite si, ako sa zmenila adresa stránky. Skúste opätovne načítať stránku so zmenenou adresou alebo ju vložiť do riadka adresy v novom okne prehliadača. V oboch prípadoch sa prenesie stav zvoleného termínu a daný termín bude zvolený.
 
->info:> Táto implementácia predpokladá, že sú načítané všetky termíny. V prípade podpory stránkovania - načítavania termínov po častiach by sme do stavu a logiky aplikácie musely zahrnúť aj vyriešenie načítania termínu respektíve stránky na ktorej sa daný termín nachádza. 
+>info:> Táto implementácia predpokladá, že sú načítané všetky termíny. Pri podpore stránkovania, teda načítavania termínov po častiach, by sa do stavu a logiky aplikácie muselo zahrnúť aj načítanie termínu alebo stránky, na ktorej sa daný termín nachádza.
 
-Uložte všetky súbory a archivujte repozitár: 
+Uložte všetky súbory a archivujte repozitár:
 
 ```sh
 git add .
@@ -1629,5 +1629,5 @@ git commit -m "publishing"
 git push
 ```
 
->local_library:> Samostatne doplňte dokumentáciu element `<<pfx>-office-workbench>` a jeho verejných premenných. Pomocou kovacieho agenta tiež vytvorte nové _stories_ pre situácie kedy volanie Appointment API zlyhá. Využite k tomu lokálne ovládače knižnice [MSW], ktoré namiesto aktuálneho stavu vratia chybovú odozvu. 
+>local_library:> Samostatne doplňte dokumentáciu prvku `<<pfx>-office-workbench>` a jeho verejných premenných. Pomocou kódovacieho agenta vytvorte aj nové _stories_ pre situácie, keď volanie Appointments API zlyhá. Použite na to lokálne obsluhy knižnice [MSW], ktoré namiesto aktuálneho stavu vrátia chybovú odpoveď.
 

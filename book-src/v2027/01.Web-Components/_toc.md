@@ -1,0 +1,7 @@
+[$chrome> Vytvorenie projektu](./01-00-vytvorenie-projektu.md)
+[$git-alt> Zoznam termínov](./02-00-zoznam-terminov.md)
+[precision-manufacturing> Poskytnutie údajov](./03-00-data-context.md)
+[$git-alt> Vytvorenie repozitára](./04-00-git-repo.md)
+[api> API špecifikácia](./05-00-api.md)
+[$hubspot> Kompozitný komponent](./06-00-kompozit.md)
+[pest-control> Zverejnenie artefaktov](./07-00-publishing.md)

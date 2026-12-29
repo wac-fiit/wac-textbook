@@ -9,15 +9,21 @@
 [azure]: https://azure.microsoft.com/
 [babel]: https://babeljs.io/
 [Bash]: https://www.gnu.org/software/bash/
+[Backend For FrontEnd]: https://samnewman.io/patterns/architectural/bff/
+[BFF]: https://samnewman.io/patterns/architectural/bff/
 [bit]: https://bit.dev/
 [bitbucket]: https://bitbucket.org/
 [cert-manager]: https://cert-manager.io/
 [chocolatey]: https://chocolatey.org/
+[cloude native]: https://cloud.google.com/learn/what-is-cloud-native
 [common-cluster]: https://wac-2024.westeurope.cloudapp.azure.com/ui/
 [containers]: https://www.ibm.com/cloud/learn/containerization
 [cors]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+[CRD]: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
 [cURL]: https://curl.haxx.se/
 [custom-elements]: https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements
+[design system]: https://www.figma.com/blog/design-systems-101-what-is-a-design-system/
+[design systems]: https://www.figma.com/blog/design-systems-101-what-is-a-design-system/
 [devcontainers cli]: https://github.com/devcontainers/cli
 [Development Containers]: https://containers.dev/
 [Docker Compose]: https://docs.docker.com/compose/
@@ -42,15 +48,21 @@
 [gitops-class]: https://github.com/SevcikMichal/WACAppsRepo
 [gitops]: https://www.gitops.tech/
 [Go]: https://go.dev/
+[Golang]: https://go.dev/
+[google]: https://about.google/
 [Grafana Stack]: https://grafana.com/about/grafana-stack/
 [Grafana]: https://grafana.com/
 [helm]: https://helm.sh/
 [http]: https://developer.mozilla.org/en-US/docs/Web/HTTP
+[HTTP/3]: https://developer.mozilla.org/en-US/docs/Glossary/HTTP_3
+[importmap]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap
+[importmaps]: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap
 [ingress]: https://kubernetes.io/docs/concepts/services-networking/ingress/
 [Inversify]: https://github.com/inversify/InversifyJS
 [Jaeger]: https://www.jaegertracing.io/
 [jest]: https://jestjs.io/
 [jquery]: https://jquery.com/
+[jsdoc]: https://jsdoc.app/
 [jsonpatch]: https://jsonpatch.com/
 [jsonschema]: https://json-schema.org/
 [jsx]: https://reactjs.org/docs/introducing-jsx.html
@@ -71,6 +83,7 @@
 [micro-fe]: https://martinfowler.com/articles/micro-frontends.html
 [mongodb]: https://www.mongodb.com/
 [mongoexpress]: https://github.com/mongo-express/mongo-express
+[msw]: https://mswjs.io/
 [mustache]: https://mustache.github.io/
 [navigation api]: https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API
 [nginx]: https://www.nginx.com/
@@ -89,6 +102,7 @@
 [OpenTelemetry]: https://opentelemetry.io/docs/
 [Open Telemetry]: https://opentelemetry.io/docs/
 [paas]: https://azure.microsoft.com/en-in/resources/cloud-computing-dictionary/what-is-paas/
+[polyfea]: https://polyfea.github.io/documentation/
 [Postman]: https://www.getpostman.com/
 [powershell]: https://docs.microsoft.com/en-us/powershell/
 [prometheus]: https://prometheus.io/
@@ -116,6 +130,7 @@
 [twelves]:  https://12factor.net/ 
 [typescript]: https://www.typescriptlang.org/
 [viper]: https://github.com/spf13/viper
+[vite]: https://vite.dev/guide/
 [vs-essentials]: https://visualstudio.microsoft.com/dev-essentials/
 [vscode]: https://code.visualstudio.com/
 [Vue]: https://vuejs.org/
@@ -125,3 +140,5 @@
 [YAML]: https://yaml.org/
 [zerolog]: https://github.com/rs/zerolog
 [Context Community Protocol]: https://github.com/webcomponents-cg/community-protocols/blob/main/proposals/context.md
+[http://localhost:5173/]: http://localhost:5173/
+[http://localhost:6006]: http://localhost:6006
