@@ -1,0 +1,47 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Start the book-builder container
+    cmds:
+      - task: start
+
+  help:
+    desc: Show the available tasks
+    cmds:
+      - task: list
+
+  list:
+    internal: true
+    cmds:
+      - task --taskfile "{{.TASKFILE}}" --list
+
+  start:
+    desc: Start the book-builder container
+    cmds:
+      - >-
+        docker run -it --rm
+        -v "{{.ROOT_DIR}}/book-src/:/usr/src/app/book-src/"
+        -p 3380:3380
+        milung/book-builder:latest
+
+  devc-start:
+    desc: Start the server in the development container
+    dir: /usr/src/app
+    cmds:
+      - npm run serve-spa
+
+  build:
+    desc: Build the book-builder container
+    cmds:
+      - >-
+        docker build
+        -f "{{.ROOT_DIR}}/build/docker/Dockerfile"
+        -t milung/book-builder:local
+        "{{.ROOT_DIR}}"
+
+  makehtml:
+    desc: Build the book
+    dir: /usr/src/app
+    cmds:
+      - node ./build/makehtml/makehtml.mjs --verbose --target ./www/book

@@ -21,7 +21,7 @@ Vývojový kontajner vytvorí `postStartCommand` proces, ktorý vytvorí http se
 V prípade, že proces zlyhá - napríklad generovanie nového obsahu nie je automaticky reflektované, prerušte proces `postStartCommand`, otvorte nový Powershell terminál, prejdite do priečinka `wac-textbook` a vykonajte príkaz
 
 ```ps
-./scripts/run.ps1 devc-start
+task devc-start
 ```
 
 ## Generovanie knihy

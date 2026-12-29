@@ -29,11 +29,17 @@
 
 [#include dojo/03.ServiceMesh/_toc.md]
 
-<hr />
+
 
 ## [build-circle> Riešenie problémov](dojo/99.Problems-Resolutions/000-README.md)
 
 [#include dojo/99.Problems-Resolutions/_toc.md]
+
+<hr />
+
+## [calendar> v2027](v2027/README.md)
+
+[#include v2027/_toc.md]
 
 <hr />
 
@@ -45,3 +51,4 @@
 
 ## [library-books> Register](./_glossary.md)
 
+<hr />
